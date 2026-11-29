@@ -3,8 +3,9 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aalok Panday | Mind Canvas</title>
+    <meta name="description" content="Writing, photography, and projects by Aalok Panday. Browse the archive or explore the interactive 3D canvas.">
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&family=Fira+Code:wght@400;700&display=swap"
         rel="stylesheet">
@@ -35,7 +36,7 @@
             overflow: hidden;
             width: 100vw;
             height: 100vh;
-            touch-action: none;
+            color-scheme: dark;
         }
 
         /* Custom Premium Scrollbar */
@@ -237,6 +238,8 @@
             transition: opacity 0.8s ease, visibility 0.8s ease;
         }
 
+        body:has(#writing:not([hidden])) #loader { display: none; }
+
         #loader.hidden {
             opacity: 0;
             visibility: hidden;
@@ -273,6 +276,7 @@
             position: relative;
             perspective: 1400px;
             cursor: grab;
+            touch-action: none;
             background-image:
                 radial-gradient(circle at center, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
                 radial-gradient(circle at center, rgba(255, 255, 255, 0.015) 2px, transparent 2px);
@@ -748,6 +752,112 @@
                 margin-left: -140px;
             }
         }
+        /* Reading view */
+        [hidden] { display: none !important; }
+
+        .view-link {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            padding: .55rem 1rem;
+            border: 1px solid #51616b;
+            border-radius: 999px;
+            color: #b4f4fc;
+            font-size: .9rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .view-link:hover { background: #17282d; }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+        #writing {
+            position: fixed;
+            inset: 0;
+            z-index: 110;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            background: radial-gradient(ellipse at 80% 0%, #231a32, transparent 42rem),
+                radial-gradient(ellipse at 0% 20%, #102832, transparent 34rem), #090a10;
+        }
+
+        .writing-shell {
+            max-width: 66rem;
+            margin: auto;
+            padding: clamp(1.25rem, 5vw, 4.5rem);
+        }
+
+        .writing-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            padding-bottom: 1.4rem;
+            border-bottom: 1px solid #ffffff26;
+        }
+
+        .writing-brand { font-weight: 700; }
+        .writing-brand span { color: #aeb0bc; font-weight: 400; }
+        #writing-title {
+            font-family: Georgia, serif;
+            font-size: clamp(3.6rem, 11vw, 8rem);
+            font-weight: 400;
+            letter-spacing: -.065em;
+            line-height: 1;
+            margin: clamp(2.5rem, 8vw, 6rem) 0 1.75rem;
+        }
+
+        .writing-filters {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(10rem, .35fr);
+            gap: .9rem;
+        }
+
+        .writing-filters label { display: grid; gap: .5rem; font-size: .9rem; }
+        .writing-filters input, .writing-filters select {
+            width: 100%;
+            min-height: 46px;
+            border: 1px solid #ffffff38;
+            border-radius: .65rem;
+            background: #141620;
+            color: var(--text-main);
+            padding: .65rem .8rem;
+            font: inherit;
+            font-size: 1rem;
+            user-select: text;
+        }
+
+        #writing-status, #missing-post { margin: 1.2rem 0 .6rem; color: #b7b8c5; font-size: .9rem; }
+        #post-list { list-style: none; border-top: 1px solid #ffffff26; }
+        #post-list li { border-bottom: 1px solid #ffffff26; }
+        .post-link {
+            display: grid;
+            gap: .55rem;
+            padding: 1.4rem .35rem;
+            text-decoration: none;
+            color: var(--text-main);
+        }
+
+        .post-link:hover { background: #ffffff09; }
+        .post-link:hover h2 { color: #b4f4fc; }
+        .post-link h2 { font: 400 clamp(1.65rem, 4vw, 2.4rem)/1.12 Georgia, serif; }
+        .post-meta { color: #b4f4fc; font-size: .875rem; line-height: 1.5; }
+        .post-summary { color: #c3c2cf; max-width: 66ch; line-height: 1.55; }
+        #modal-content { max-height: 90dvh; overscroll-behavior: contain; -webkit-user-select: text; }
+        #rendered-body, #rendered-body * { -webkit-user-select: text; user-select: text; }
+        #rendered-body a { color: #b4f4fc; }
+        #rendered-body .post-meta { font-size: .875rem; margin-bottom: .85rem; color: #b4f4fc; }
+        #rendered-body .post-title { font: 400 clamp(2rem, 6vw, 3.6rem)/1.08 Georgia, serif; }
+
+        @media (max-width: 32rem) {
+            .writing-filters { grid-template-columns: minmax(0, 1fr); }
+            #modal-content { padding-top: 4.5rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+        }
     </style>
 </head>
 
@@ -770,6 +880,7 @@
         <div class="profile-badge">
             <h1>Aalok Panday</h1>
             <p>Law Student at GNLU | Writer | Tech Enthusiast. Exploring the intersections of life, law, and code.</p>
+            <a class="view-link" id="show-writing" href="#writing">Browse writing</a>
         </div>
         <div class="instructions" id="instruction-toast">Drag to Rotate • Scroll/Pinch to Zoom • Tap Cards</div>
     </div>
@@ -781,10 +892,27 @@
         </div>
     </div>
 
+    <main id="writing" aria-labelledby="writing-title" hidden>
+        <div class="writing-shell">
+            <header class="writing-header">
+                <div class="writing-brand">Mind Canvas <span>· Aalok Panday</span></div>
+                <a class="view-link" href="#">Explore 3D canvas</a>
+            </header>
+            <h1 id="writing-title" tabindex="-1">Writing</h1>
+            <div class="writing-filters">
+                <label>Search posts <input id="post-search" type="search" placeholder="Title or text"></label>
+                <label>Category <select id="post-category"><option value="">All categories</option></select></label>
+            </div>
+            <p id="missing-post" role="status" hidden>This post is unavailable.</p>
+            <p id="writing-status" role="status">Loading posts…</p>
+            <ul id="post-list"></ul>
+        </div>
+    </main>
+
     <!-- Modal -->
-    <div id="modal-overlay">
-        <div id="modal-content">
-            <button class="close-btn" onclick="closeModal()">&times;</button>
+    <div id="modal-overlay" hidden>
+        <div id="modal-content" role="dialog" aria-modal="true">
+            <button class="close-btn" type="button" aria-label="Close" onclick="closeModal()">&times;</button>
             <div id="rendered-body" class="rendered-content"></div>
         </div>
     </div>
@@ -795,12 +923,17 @@
         let posts = [];
         let interactionStarted = false;
 
-        async function loadDynamicData() {
+        function loadDynamicData() {
             const maxFilesToCheck = 50;
 
             // Fetch Posts dynamically concurrently
             const postPromises = Array.from({ length: maxFilesToCheck }, (_, i) => 
-                fetch(`posts/${i + 1}.json`).then(res => res.ok ? res.json() : null).catch(() => null)
+                fetch(`posts/${i + 1}.json`)
+                    .then(res => res.ok ? res.json() : null)
+                    .then(post => Array.isArray(post?.content) && typeof post.title === 'string'
+                        ? { ...post, id: i + 1 }
+                        : null)
+                    .catch(() => null)
             );
 
             // Fetch Memories dynamically concurrently
@@ -813,13 +946,14 @@
                 }).catch(() => null)
             );
 
-            const [postResults, memoryResults] = await Promise.all([
-                Promise.all(postPromises),
-                Promise.all(memoryPromises)
-            ]);
-
-            posts = postResults.filter(Boolean);
-            memories = memoryResults.filter(Boolean);
+            const postsReady = Promise.all(postPromises).then(results => {
+                posts = results.filter(Boolean);
+                initializeWriting();
+            });
+            const memoriesReady = Promise.all(memoryPromises).then(results => {
+                memories = results.filter(Boolean);
+            });
+            return Promise.all([postsReady, memoriesReady]);
         }
 
         // --- CORE ENGINE ---
@@ -976,7 +1110,9 @@
                         <h2>${item.data.title}</h2>
                         <div class="date">${item.data.date}</div>
                     `;
-                    el.onclick = () => openPost(item.data);
+                    el.onclick = () => {
+                        if (!isDragThresholdPassed) navigateToPost(`#post-${item.data.id}`);
+                    };
                 } else if (item.type === 'social') {
                     inner.innerHTML = `
                         <div class="icon-wrapper" style="color: ${getSocialColor(item.data.icon)};">
@@ -1038,6 +1174,11 @@
         let initialZoom = 0;
 
         function updatePhysics() {
+            if (!writing.hidden) {
+                requestAnimationFrame(updatePhysics);
+                return;
+            }
+
             // Smooth interpolation
             currentRotX += (targetRotX - currentRotX) * 0.06;
             currentRotY += (targetRotY - currentRotY) * 0.06;
@@ -1104,7 +1245,8 @@
         }
 
         function onPointerMove(e) {
-            if (e.touches && e.touches.length === 2) {
+            if (!writing.hidden || !modalOverlay.hidden) return;
+            if (e.touches && e.touches.length === 2 && e.target.closest('#viewport')) {
                 hideInstructions();
                 isDragging = false;
                 const dx = e.touches[0].clientX - e.touches[1].clientX;
@@ -1151,7 +1293,7 @@
         }
 
         window.addEventListener('wheel', (e) => {
-            if (modalOverlay.classList.contains('active')) return;
+            if (!writing.hidden || !modalOverlay.hidden || e.ctrlKey) return;
             hideInstructions();
 
             targetZoom -= e.deltaY * 1.5;
@@ -1180,23 +1322,165 @@
         const modalOverlay = document.getElementById('modal-overlay');
         const modalBody = document.getElementById('rendered-body');
 
-        function openPost(post) {
-            if (isDragThresholdPassed) return;
+        const modalContent = document.getElementById('modal-content');
+        const closeButton = modalContent.querySelector('.close-btn');
+        const writing = document.getElementById('writing');
+        const writingStatus = document.getElementById('writing-status');
+        const missingPost = document.getElementById('missing-post');
+        const postList = document.getElementById('post-list');
+        const postSearch = document.getElementById('post-search');
+        const postCategory = document.getElementById('post-category');
+        const showWriting = document.getElementById('show-writing');
+        const canvasUI = document.getElementById('ui-layer');
+        let postIndex = [];
+        let writingReady = false;
+        let openPostId = null;
+        let returnFocus = null;
 
-            // Re-trigger animation by removing and adding content
-            modalBody.innerHTML = '';
-
-            let html = '';
-            post.content.forEach(block => {
-                html += `<${block.tag}>${block.text}</${block.tag}>`;
-            });
-
-            setTimeout(() => {
-                modalBody.innerHTML = html;
-            }, 50);
-
-            modalOverlay.classList.add('active');
+        function plainText(html) {
+            const template = document.createElement('template');
+            template.innerHTML = html ?? '';
+            return template.content.textContent.replace(/\s+/g, ' ').trim();
         }
+
+        function initializeWriting() {
+            postIndex = posts.map(post => {
+                const paragraphs = post.content.filter(block => block.tag === 'p');
+                const first = paragraphs.map(block => plainText(block.text)).find(Boolean) ?? '';
+                const overview = first.length > 165 ? first.slice(0, 165).replace(/\s+\S*$/, '') + '…' : first;
+                const searchable = [post.title, post.category, post.date, ...post.content.map(block => plainText(block.text))]
+                    .join(' ').toLocaleLowerCase();
+                return { post, overview, searchable };
+            }).sort((a, b) => (Date.parse(b.post.date) || 0) - (Date.parse(a.post.date) || 0)
+                || b.post.id - a.post.id);
+
+            const categories = new Set(posts.map(post => post.category).filter(Boolean));
+            for (const category of [...categories].sort()) {
+                postCategory.add(new Option(category, category));
+            }
+            writingReady = true;
+            renderWriting();
+            syncRoute();
+        }
+
+        function renderWriting() {
+            if (!writingReady) return;
+            const terms = postSearch.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+            const category = postCategory.value;
+            const matches = postIndex.filter(({ post, searchable }) =>
+                (!category || post.category === category) && terms.every(term => searchable.includes(term)));
+
+            const rows = document.createDocumentFragment();
+            for (const { post, overview } of matches) {
+                const row = document.createElement('li');
+                const link = document.createElement('a');
+                link.className = 'post-link';
+                link.href = `#post-${post.id}`;
+
+                const meta = document.createElement('span');
+                meta.className = 'post-meta';
+                meta.textContent = [post.category, post.date].filter(Boolean).join(' · ');
+                const title = document.createElement('h2');
+                title.textContent = post.title;
+                link.append(meta, title);
+                if (overview) {
+                    const summary = document.createElement('span');
+                    summary.className = 'post-summary';
+                    summary.textContent = overview;
+                    link.append(summary);
+                }
+                row.append(link);
+                rows.append(row);
+            }
+            postList.replaceChildren(rows);
+            writingStatus.textContent = matches.length
+                ? `${matches.length} ${matches.length === 1 ? 'post' : 'posts'}`
+                : postIndex.length ? 'No posts match your search.' : 'No posts could be loaded.';
+        }
+
+        function syncRoute() {
+            const id = Number(location.hash.match(/^#post-(\d+)$/)?.[1]);
+            const showArchive = location.hash === '#writing' || Boolean(id);
+            const changedView = writing.hidden === showArchive;
+
+            if (changedView && showArchive && !id && !openPostId) writing.scrollTop = 0;
+            writing.hidden = !showArchive;
+            canvasUI.hidden = showArchive;
+            viewport.hidden = showArchive;
+
+            const post = id && writingReady ? posts.find(entry => entry.id === id) : null;
+            missingPost.hidden = !(id && writingReady && !post);
+
+            if (id && writingReady) {
+                if (post && openPostId !== id) {
+                    openPost(post);
+                } else if (!post) {
+                    hideModal();
+                }
+            } else if (!id) {
+                const hadPost = Boolean(openPostId);
+                if (hadPost || changedView) hideModal();
+                if (changedView) {
+                    (showArchive ? document.getElementById('writing-title') : showWriting).focus();
+                } else if (hadPost && !writing.contains(document.activeElement)) {
+                    document.getElementById('writing-title').focus();
+                }
+            }
+        }
+
+        function showModal(label) {
+            if (modalOverlay.hidden) returnFocus = document.activeElement;
+            modalContent.setAttribute('aria-label', label);
+            modalOverlay.hidden = false;
+            modalContent.scrollTop = 0;
+            canvasUI.inert = true;
+            viewport.inert = true;
+            writing.inert = true;
+            // Apply the initial opacity before starting the existing transition.
+            modalOverlay.getBoundingClientRect();
+            modalOverlay.classList.add('active');
+            closeButton.focus();
+        }
+
+        function openPost(post) {
+            openPostId = post.id;
+            const meta = document.createElement('p');
+            meta.className = 'post-meta';
+            meta.textContent = [post.category, post.date].filter(Boolean).join(' · ');
+            const title = document.createElement('h1');
+            title.className = 'post-title';
+            title.textContent = post.title;
+            modalBody.replaceChildren(meta, title);
+
+            const blocks = post.content;
+            const first = blocks[0];
+            const repeatsTitle = first?.tag === 'h1' && plainText(first.text) === post.title.trim();
+            for (const block of repeatsTitle ? blocks.slice(1) : blocks) {
+                const tag = /^[a-z][a-z0-9]*$/i.test(block.tag) ? block.tag : 'p';
+                const element = document.createElement(tag);
+                element.innerHTML = block.text;
+                modalBody.append(element);
+            }
+            showModal(post.title);
+        }
+
+        postSearch.addEventListener('input', renderWriting);
+        postCategory.addEventListener('change', renderWriting);
+        postList.addEventListener('click', event => {
+            const link = event.target.closest('.post-link');
+            if (!link || event.defaultPrevented || event.button !== 0
+                || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            link.focus();
+            navigateToPost(link.hash);
+        });
+
+        function navigateToPost(hash) {
+            history.pushState({ fromSite: true }, '', hash);
+            syncRoute();
+        }
+        window.addEventListener('hashchange', syncRoute);
+        syncRoute();
 
         function openMemory(memory) {
             if (isDragThresholdPassed) return;
@@ -1210,35 +1494,61 @@
                 `;
             }, 50);
 
-            modalOverlay.classList.add('active');
+            showModal('Photo memory');
+        }
+
+        function hideModal() {
+            if (modalOverlay.hidden) return;
+            openPostId = null;
+            modalOverlay.classList.remove('active');
+            modalOverlay.hidden = true;
+            canvasUI.inert = false;
+            viewport.inert = false;
+            writing.inert = false;
+            returnFocus?.focus();
+            returnFocus = null;
         }
 
         function closeModal() {
-            modalOverlay.classList.remove('active');
+            if (openPostId && history.state?.fromSite) {
+                history.back();
+            } else if (openPostId) {
+                history.replaceState(null, '', '#writing');
+                syncRoute();
+            } else {
+                hideModal();
+            }
         }
 
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeModal();
+        document.addEventListener('keydown', (event) => {
+            if (modalOverlay.hidden) return;
+            if (event.key === 'Escape') closeModal();
+            if (event.key !== 'Tab') return;
+            const controls = [...modalContent.querySelectorAll(
+                'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]'
+            )].filter(control => control.getClientRects().length);
+            const first = controls[0];
+            const last = controls.at(-1);
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
         });
         modalOverlay.addEventListener('click', (e) => {
             if (e.target === modalOverlay) closeModal();
         });
 
         // Initialize
-        window.addEventListener('load', () => {
-            loadDynamicData().then(() => {
-                // Minimum loading time so the user sees the sleek loader
-                setTimeout(() => {
-                    loader.classList.add('hidden');
-                    createNodes();
-
-                    targetRotY = 45;
-                    targetRotX = -10;
-                }, 800);
-            });
-
-            requestAnimationFrame(updatePhysics);
+        loadDynamicData().then(() => {
+            createNodes();
+            targetRotY = 45;
+            targetRotX = -10;
+            loader.classList.add('hidden');
         });
+        requestAnimationFrame(updatePhysics);
 
     </script>
 </body>
